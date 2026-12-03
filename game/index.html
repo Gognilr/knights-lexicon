@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Knight&rsquo;s Lexicon &mdash; every word is a knight&rsquo;s move</title>
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="knight-mark">&#9822;</span> Knight&rsquo;s Lexicon</div>
+  <div class="scores">
+    <span>Score <b id="score">0</b></span>
+    <span>Best <b id="best">0</b></span>
+    <button id="muteBtn" type="button">&#128266; Sound on</button>
+  </div>
+</header>
+<div class="timer"><div id="timerFill"></div><span id="clock">1:30</span></div>
+<main>
+  <aside class="side">
+    <section class="side-panel">
+      <h2><span id="roundLabel">Ready</span> &middot; <span id="category">&mdash;</span></h2>
+      <p class="side-note">Hidden words &mdash; find them all:</p>
+      <ul id="targets" class="targets"></ul>
+    </section>
+    <section class="side-panel">
+      <h2>Found words</h2>
+      <p id="foundEmpty">Nothing found yet.</p>
+      <ul id="foundList" class="found"></ul>
+    </section>
+    <p id="streak" class="streak">Find words quickly, one after another, to build a streak.</p>
+  </aside>
+  <section class="stage">
+    <div id="wordline">
+      <span class="word-label">Your word</span>
+      <span class="word">&mdash;</span>
+      <button id="submitBtn" type="button">Submit &#9166;</button>
+      <button id="clearBtn" type="button">Clear &#9099;</button>
+    </div>
+    <div id="board" role="grid" aria-label="Letter board"></div>
+    <p id="feedback" class="feedback info">Find the hidden words before the clock runs out.</p>
+    <div class="controls">
+      <button id="hintBtn" type="button">&#128161; Hint (&minus;50)</button>
+      <span class="hint-note">A knight jumps 2 in one direction, 1 in the other. Glowing tiles are your legal jumps.</span>
+    </div>
+  </section>
+</main>
+<div id="overlay" class="hidden"></div>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
